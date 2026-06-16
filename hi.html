@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unfortunately, I Love You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-color: #f7e1e5; --card-bg: #ffffff; --primary-pink: #ff8fa3; --dark-pink: #ff4d6d; --text-color: #800f2f; --border-color: #ffb3c1; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-color); background-image: radial-gradient(rgba(255,255,255,0.6) 15%, transparent 16%); background-size: 24px 24px; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: var(--text-color); overflow: hidden; padding: 20px; }
+        .card { background-color: var(--card-bg); border: 4px solid var(--border-color); border-radius: 28px; width: 100%; max-width: 480px; padding: 35px 25px; text-align: center; box-shadow: 0 12px 0px rgba(255,179,193,0.4); display: none; flex-direction: column; align-items: center; justify-content: center; animation: cardPop 0.4s cubic-bezier(0.175,0.885,0.32,1.275) forwards; position: relative; }
+        .card.active { display: flex; }
+        @keyframes cardPop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        h1 { font-size: 2.3rem; color: var(--dark-pink); margin-bottom: 15px; line-height: 1.2; font-weight: 700; text-shadow: 2px 2px 0px rgba(255,143,163,0.3); }
+        p { font-size: 1.1rem; color: var(--text-color); margin-bottom: 25px; line-height: 1.5; }
+        .sub-text { font-size: 0.9rem; color: #a3707c; margin-bottom: 25px; }
+        .icon-container { font-size: 4.5rem; margin-bottom: 20px; animation: bounce 2s infinite ease-in-out; user-select: none; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.03); } }
+        .photo-circle { width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--border-color); overflow: hidden; margin-bottom: 20px; animation: bounce 2s infinite ease-in-out; box-shadow: 0 6px 0px var(--border-color); flex-shrink: 0; }
+        .photo-circle img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+        .btn { background-color: #fff0f3; border: 3px solid var(--border-color); border-radius: 20px; color: var(--dark-pink); padding: 12px 30px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 5px 0px var(--border-color); outline: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; margin: 8px 0; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0px var(--border-color); background-color: #ffe5ec; }
+        .btn:active { transform: translateY(3px); box-shadow: 0 2px 0px var(--border-color); }
+        .options-list { display: flex; flex-direction: column; width: 100%; gap: 12px; margin-bottom: 15px; }
+        .option-item { background-color: #fff0f3; border: 3px solid var(--border-color); border-radius: 18px; padding: 14px 20px; font-size: 1.00rem; font-weight: 600; color: var(--text-color); cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all 0.2s ease; box-shadow: 0 4px 0px var(--border-color); text-align: left; width: 100%; }
+        .option-item:hover:not(.completed) { background-color: #ffe5ec; transform: translateY(-2px); box-shadow: 0 6px 0px var(--border-color); }
+        .option-item:active:not(.completed) { transform: translateY(2px); box-shadow: 0 2px 0px var(--border-color); }
+        .option-item.completed { background-color: #e8e8e8; border-color: #d1d1d1; color: #888888; box-shadow: 0 4px 0px #d1d1d1; cursor: not-allowed; text-decoration: line-through; }
+        .btn-row { display: flex; gap: 15px; width: 100%; justify-content: center; margin-top: 15px; }
+        .btn-row .btn { flex: 1; max-width: 180px; }
+        #secret-unlock-container { width: 100%; margin-top: 15px; display: none; animation: pulseBtn 1.5s infinite ease-in-out; }
+        #secret-unlock-btn { background-color: var(--dark-pink); color: white; border-color: #ff0054; box-shadow: 0 5px 0px #c10037; width: 100%; }
+        #secret-unlock-btn:hover { background-color: #ff0054; }
+        @keyframes pulseBtn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+        .pun-addition { color: var(--dark-pink); font-size: 1.3rem; font-weight: 700; margin-top: 10px; animation: cardPop 0.3s ease-out forwards; }
+        .link-action { color: #a3707c; font-size: 0.95rem; cursor: pointer; text-decoration: underline; margin-top: 20px; transition: color 0.2s; }
+        .link-action:hover { color: var(--dark-pink); }
+        .hearts-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+        .floating-heart { position: absolute; bottom: -20px; font-size: 1.5rem; animation: floatUp 3s linear forwards; opacity: 0.8; }
+        @keyframes floatUp { 0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-105vh) translateX(50px) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="screen-intro" class="card active">
+        <div class="photo-circle"><img src="/storage/emulated/0/MyAlbums/Den²/1762068105726.jpg" alt="Our photo" /></div>
+        <h1>Unfortunately,<br>I Love You</h1>
+        <p class="sub-text">Dare to find out ngano love kay tika chrisia?</p>
+        <button class="btn" onclick="navigateTo('screen-disclaimer')">Start</button>
+    </div>
+
+    <div id="screen-disclaimer" class="card">
+        <div class="icon-container">🦉✨</div>
+        <h1>Disclaimer</h1>
+        <p style="text-align: left; max-width: 280px; margin: 0 auto 25px auto;">
+            This game contains:<br>
+            • Char2 Kiss2<br>
+            • And baby I refuse to deny your so gwapa and maldita
+        </p>
+        <button class="btn" onclick="navigateTo('screen-dashboard')">I accept 🫡</button>
+    </div>
+
+    <div id="screen-dashboard" class="card">
+        <div class="icon-container">📝✨</div>
+        <h1>Mga Reasons ngano inlove kay ko sa imoha</h1>
+        <p class="sub-text">Click each one to explore...</p>
+        <div class="options-list">
+            <button id="opt-0" class="option-item" onclick="openReason(0)">Maldita pero gwapa kaayu 😏</button>
+            <button id="opt-1" class="option-item" onclick="openReason(1)">🍔 same tag gusto kan-on ang usat-opps nga foods diay</button>
+            <button id="opt-2" class="option-item" onclick="openReason(2)">your like a mother na so caring to me</button>
+            <button id="opt-3" class="option-item" onclick="openReason(3)"> cute kaayu mag pa baby🥹</button>
+        </div>
+        <div id="secret-unlock-container">
+            <button id="secret-unlock-btn" class="btn" onclick="navigateTo('screen-pun-1')">You Unlocked a Secret Message! 🎁</button>
+        </div>
+    </div>
+
+    <div id="screen-reason-view" class="card">
+        <div id="reason-icon" class="icon-container">☺️</div>
+        <h1 id="reason-title">Your so hot bebi so gwapahenrs nakaka inheat ay char2</h1>
+        <p id="reason-body-text">I'm so obsessed talaga sayu po so gwapa'</p>
+        <div class="btn-row">
+            <button id="reason-left-btn" class="btn" onclick="roastResponse()">Rude 🥺</button>
+            <button id="reason-right-btn" class="btn" style="background-color: #ffcfd2;" onclick="sweetTurn()">Ako lang to... ❤️</button>
+        </div>
+    </div>
+
+    <div id="screen-pun-1" class="card">
+        <div class="icon-container">🐻❤️</div>
+        <h1>There's one more thing I haven't said yet...</h1>
+        <div id="latte-addition"></div>
+        <div id="latte-action" class="link-action" onclick="revealLatte()"> (click here) </div>
+    </div>
+
+    <div id="screen-pun-2" class="card">
+        <div class="icon-container">💗🥰</div>
+        <h1>And you make my heart skip a beat. 💓</h1>
+        <div class="link-action" onclick="navigateTo('screen-pun-3')">(continue)</div>
+    </div>
+
+    <div id="screen-pun-3" class="card">
+        <div class="icon-container">✨</div>
+        <h1>Being with you is so special day to me</h1>
+        <div class="link-action" onclick="navigateTo('screen-pun-4')">(continue)</div>
+    </div>
+
+    <div id="screen-pun-4" class="card">
+        <div class="icon-container">🦊💌</div>
+        <h1>I don't know what I'd do without you.</h1>
+        <button class="btn" style="background-color: var(--dark-pink); color: white; border-color: #ff0054;" onclick="navigateTo('screen-final')">❤️ One last message</button>
+    </div>
+
+    <div id="screen-final" class="card">
+        <div class="icon-container">💖🐱💖</div>
+        <h1 style="font-size: 3rem;">I love you</h1>
+        <button class="btn" onclick="triggerCelebration()">Aww, I love you too! 🥺</button>
+    </div>
+
+    <div id="screen-outro" class="card">
+        <div class="icon-container">🎉🐻🐰🎉</div>
+        <h1 style="font-size: 2.8rem;">Good morning babyy!</h1>
+        <p>You have successfully completed my game Now you just have to marry me so that your gonna win this life</p>
+    </div>
+
+    <div class="hearts-layer" id="heartsLayer"></div>
+
+    <script>
+        const reasonsData = [
+            { icon: "😝", title: "Your so hot bebi so gwapahenrs nakaka inheat ay char2", roast: "I'm so obsessed talaga sayu po so gwapa'", sweet: "But I love you because you feel safe enough para mo rest sa akung tapad and share something what you love and want", leftBtnText: "Dili gali ko gwapa" },
+            { icon: "🍔", title: "Your so cutie pag gutom hehe", roast: "Nya pag naa tay pagkaon cute kay ka, kay imong bana dagko kayug hungit ikaw kay gagmay kaayu cutiee", sweet: "and I love you because every single bite tastes infinitely better when I'm sharing it with you.", leftBtnText: "Pake ko?" },
+            { icon: "💗🥰", title: "You cared for me", roast: "like atung naa tag ghanis nga wala kuy kaon your tottaly in panic because of me and your always concern about my health thank", sweet: "I love you because it just proves how deeply you genuinely care about every tiny detail, tas kung huna2 nimo wla kay na buhat pwes tungod nimo na wala kay gi pa kaon ko nimo og cupnoodles hehe.", leftBtnText: "Wala gali kuy na buhat" },
+            { icon: "🥺", title: "Every cuddle nato is the best", roast: "I always remember all our cuddles po your a mother and lover to me, and your stroke and kisses our the best.", sweet: "bisan pag maldita kapo, and bisan pag mo cry ko dahil sa maldita2 nimo I'm always loving you and dili mo hawa sa imong side, batak kay ko mag pa bebi dede nalay kulang ayy.", leftBtnText: "Maldita gali kay ko" }
+        ];
+
+        let currentActiveReasonIndex = null;
+        const completedReasons = [false, false, false, false];
+
+        function navigateTo(screenId) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            if (screenId === 'screen-dashboard') checkDashboardCompletion();
+        }
+
+        function openReason(index) {
+            if (completedReasons[index]) return;
+            currentActiveReasonIndex = index;
+            const data = reasonsData[index];
+            document.getElementById('reason-icon').innerText = data.icon;
+            document.getElementById('reason-title').innerText = data.title;
+            document.getElementById('reason-body-text').innerText = data.roast;
+            document.getElementById('reason-left-btn').innerText = data.leftBtnText;
+            document.getElementById('reason-left-btn').style.display = "inline-flex";
+            document.getElementById('reason-right-btn').innerText = "Ako lang to... ❤️";
+            document.getElementById('reason-right-btn').setAttribute("onclick", "sweetTurn()");
+            navigateTo('screen-reason-view');
+        }
+
+        function roastResponse() { alert("Hehe, you know it's accurate! Click the other button now. 😉"); }
+
+        function sweetTurn() {
+            const data = reasonsData[currentActiveReasonIndex];
+            document.getElementById('reason-body-text').innerText = data.sweet;
+            document.getElementById('reason-left-btn').style.display = "none";
+            document.getElementById('reason-right-btn').innerText = "Next ✨";
+            document.getElementById('reason-right-btn').setAttribute("onclick", "completeReason()");
+        }
+
+        function completeReason() {
+            completedReasons[currentActiveReasonIndex] = true;
+            document.getElementById('opt-' + currentActiveReasonIndex).classList.add('completed');
+            navigateTo('screen-dashboard');
+        }
+
+        function checkDashboardCompletion() {
+            if (completedReasons.every(v => v)) document.getElementById('secret-unlock-container').style.display = "block";
+        }
+
+        function revealLatte() {
+            document.getElementById('latte-action').style.display = 'none';
+            const textNode = document.createElement('div');
+            textNode.className = 'pun-addition';
+            textNode.innerText = "I will marry you a Chrisia.";
+            document.getElementById('latte-addition').appendChild(textNode);
+            setTimeout(() => {
+                const nextAction = document.createElement('div');
+                nextAction.className = 'link-action';
+                nextAction.innerText = "(continue)";
+                nextAction.onclick = () => navigateTo('screen-pun-2');
+                document.getElementById('latte-addition').appendChild(nextAction);
+            }, 1000);
+        }
+
+        function triggerCelebration() {
+            navigateTo('screen-outro');
+            setInterval(spawnHeart, 250);
+        }
+
+        function spawnHeart() {
+            const layer = document.getElementById('heartsLayer');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            const heartTypes = ['❤️', '💖', '💝', '💕', '🌸', '✨'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+            layer.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
